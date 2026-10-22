@@ -85,3 +85,30 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* REGENIQ-EV Official Logo */
+.brand-with-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.brand-logo-image {
+  display: block;
+  width: 150px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo-image {
+    width: 115px;
+    height: 52px;
+  }
+}
