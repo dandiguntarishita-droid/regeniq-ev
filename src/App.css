@@ -207,4 +207,25 @@
   .mission-card { padding: 25px; }
   .embedded-cta { padding: 40px 18px; }
   .cta-section { padding: 65px 6%; }
+  .brand-with-logo {
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.brand-logo-image {
+  display: block;
+  width: 150px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo-image {
+    width: 115px;
+    height: 52px;
+  }
+}
 }
