@@ -1,0 +1,11 @@
+REGENIQ-EV WEBSITE — CORRECTED VERSION 3
+
+Changes actually applied and checked in source:
+- Replaced the illustrated homepage hero with the supplied cinematic EV photograph as a full-width background.
+- Replaced the square lightning icon in header and footer with a circular crop of the uploaded official REGENIQ-EV logo.
+- Added illuminated REGENIQ-EV wordmark styling.
+- Added auto-advancing, manually controlled photo/detail carousels to Home, Technology, AI Intelligence, Sustainability and Partnerships.
+- Preserved existing navigation, remaining pages, architecture section and contact form.
+
+Run in Windows CMD: npm install, then npm run dev. Build: npm run build.
+Carousel photos load from Unsplash and therefore need an internet connection. Hero car and logo are stored locally in public/.

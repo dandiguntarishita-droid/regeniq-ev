@@ -3,9 +3,6 @@ import FounderSection from "./components/FounderSection";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  BatteryCharging,
-  BrainCircuit,
-  CarFront,
   Cpu,
   Leaf,
   Menu,
@@ -16,13 +13,11 @@ import {
   Zap,
   Mail,
   Send,
-  Gauge,
   Target,
   FlaskConical,
   Handshake,
   ChevronRight,
 } from "lucide-react";
-import PrototypeVisual from "./components/prototype/PrototypeVisual";
 import "./App.css";
 
 type Page =
@@ -52,6 +47,7 @@ const energySources = [
   {
     number: "01",
     icon: Zap,
+    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=88",
     name: "Regenerative braking",
     tag: "MOTION → ENERGY",
     description:
@@ -60,6 +56,7 @@ const energySources = [
   {
     number: "02",
     icon: Sun,
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=88",
     name: "Solar integration",
     tag: "SUNLIGHT → ELECTRICITY",
     description:
@@ -68,6 +65,7 @@ const energySources = [
   {
     number: "03",
     icon: Waves,
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88",
     name: "Vibration harvesting",
     tag: "VIBRATION → LOW-POWER ENERGY",
     description:
@@ -189,12 +187,10 @@ function Navbar({ page }: { page: Page }) {
         onClick={() => navigate("home")}
         aria-label="REGENIQ-EV home"
       >
-        <span className="brand-icon">
-          <Zap size={23} fill="currentColor" />
-        </span>
-        <span className="brand-name">
+        <img className="brand-logo-image" src="/regeniq-logo-round.png" alt="REGENIQ-EV logo" />
+        <span className="brand-name brand-wordmark">
           REGENIQ<span>-EV</span>
-          <small>ENERGY INTELLIGENCE</small>
+          <small>RECOVER. RECHARGE. REINVENT.</small>
         </span>
       </button>
 
@@ -241,12 +237,10 @@ function Footer() {
             className="brand"
             onClick={() => navigate("home")}
           >
-            <span className="brand-icon">
-              <Zap size={22} fill="currentColor" />
-            </span>
-            <span className="brand-name">
+            <img className="brand-logo-image" src="/regeniq-logo-round.png" alt="REGENIQ-EV logo" />
+            <span className="brand-name brand-wordmark">
               REGENIQ<span>-EV</span>
-              <small>ENERGY INTELLIGENCE</small>
+              <small>RECOVER. RECHARGE. REINVENT.</small>
             </span>
           </button>
 
@@ -292,190 +286,66 @@ function Footer() {
   );
 }
 
-function Home() {
+
+type VisualCardData = { category: string; title: string; description: string; detail: string; image: string };
+function VisualCarousel({ eyebrow, title, description, items }: { eyebrow: string; title: string; description: string; items: VisualCardData[] }) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (items.length < 2) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % items.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [items.length]);
   return (
-    <>
-      <section className="hero">
-        <div className="hero-grid" />
-
-        <div className="hero-content">
-          <Eyebrow>REIMAGINING ELECTRIC MOBILITY</Eyebrow>
-
-          <h1>
-            The future of
-            <br />
-            EV energy <span>intelligence.</span>
-          </h1>
-
-          <p className="hero-lead">
-            Recover energy. Understand every journey. Rethink electric mobility.
-          </p>
-
-          <p className="hero-description">
-            REGENIQ-EV is developing a multi-source energy recovery concept with
-            intelligent energy management for a more energy-aware driving
-            experience.
-          </p>
-
-          <div className="hero-actions">
-            <Button onClick={() => navigate("technology")}>
-              Explore our technology <ArrowRight size={17} />
-            </Button>
-            <Button secondary onClick={() => navigate("about")}>
-              Discover our vision
-            </Button>
-          </div>
-
-          <div className="hero-status">
-            <span className="status-dot" />
-            Research & development initiative
-          </div>
-        </div>
-
-        <div
-          className="hero-art"
-          aria-label="Illustration of an electric vehicle energy system"
-        >
-          <div className="art-orbit orbit-a" />
-          <div className="art-orbit orbit-b" />
-
-          <div className="art-top-label">
-            <span>REGENIQ / 001</span>
-            <span>ENERGY SYSTEMS</span>
-          </div>
-
-          <div className="car-glow" />
-          <CarFront className="car-outline" strokeWidth={0.8} />
-
-          <div className="car-caption">
-            <span>REGENIQ-EV</span>
-            <small>INTELLIGENT MOBILITY CONCEPT</small>
-          </div>
-
-          <div className="energy-chip chip-a">
-            <Zap size={16} /> Motion
-          </div>
-          <div className="energy-chip chip-b">
-            <Sun size={16} /> Solar
-          </div>
-          <div className="energy-chip chip-c">
-            <Waves size={16} /> Vibration
-          </div>
-
-          <div className="art-bottom-label">RECOVER · MONITOR · OPTIMISE</div>
-        </div>
-
-        <div className="hero-bottom">
-          <span>01 / ENERGY</span>
-          <span>ENGINEERING AWARENESS INTO EVERY JOURNEY</span>
-          <span>SCROLL TO EXPLORE ↓</span>
-        </div>
-      </section>
-
-      <section className="intro-strip">
-        <span className="mini-label">OUR FOCUS</span>
-        <h2>
-          Multiple energy pathways.
-          <br />
-          <span>One intelligent vision.</span>
-        </h2>
-        <p>
-          Connecting energy recovery, measurement and AI-assisted insight in one
-          developing mobility concept.
-        </p>
-      </section>
-
-      <section className="section section-dark">
-        <Heading
-          eyebrow="THE OPPORTUNITY"
-          title={
-            <>
-              Energy is a system.
-              <br />
-              Intelligence connects it.
-            </>
-          }
-          description="We are exploring complementary energy sources and intelligent monitoring to better understand energy use in electric mobility."
-        />
-
-        <div className="technology-grid">
-          {energySources.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article className="tech-card" key={item.number}>
-                <div className="card-top">
-                  <span>{item.number} / 03</span>
-                  <Icon size={25} />
-                </div>
-                <span className="card-tag">{item.tag}</span>
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-                <button
-                  type="button"
-                  className="text-link"
-                  onClick={() => navigate("technology")}
-                >
-                  Explore concept <ArrowRight size={15} />
-                </button>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section intelligence-band">
-        <div className="intelligence-copy">
-          <Eyebrow>THE INTELLIGENCE LAYER</Eyebrow>
-          <h2>
-            From energy signals
-            <br />
-            to informed decisions.
-          </h2>
-          <p>
-            Explore how measured energy, journey context, weather and battery
-            limits could inform useful insights—while safety controls remain in
-            charge.
-          </p>
-          <Button onClick={() => navigate("intelligence")}>
-            Explore AI intelligence <ArrowRight size={17} />
-          </Button>
-        </div>
-
-        <Architecture />
-      </section>
-
-      <section className="section roadmap-preview">
-        <Heading
-          eyebrow="THE PATH FORWARD"
-          title={
-            <>
-              Built on evidence.
-              <br />
-              Advanced through validation.
-            </>
-          }
-          description="A responsible roadmap moves from concept to measurement, safety evaluation and feasibility."
-        />
-
-        <div className="roadmap-preview-grid">
-          {milestones.slice(0, 4).map((item) => (
-            <article className="roadmap-card" key={item[0]}>
-              <span className="roadmap-number">{item[0]}</span>
-              <h3>{item[1]}</h3>
-              <p>{item[2]}</p>
-            </article>
-          ))}
-        </div>
-
-        <Button secondary onClick={() => navigate("research")}>
-          View development roadmap <ArrowRight size={16} />
-        </Button>
-      </section>
-
-      <CallToAction />
-    </>
+    <section className="visual-carousel-section">
+      <div className="visual-carousel-heading"><div><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2><p>{description}</p></div>
+        <div className="visual-carousel-controls"><button type="button" aria-label="Previous cards" onClick={() => setActive((v) => (v - 1 + items.length) % items.length)}>‹</button><button type="button" aria-label="Next cards" onClick={() => setActive((v) => (v + 1) % items.length)}>›</button></div>
+      </div>
+      <div className="visual-carousel-window"><div className="visual-carousel-track" style={{ transform: `translateX(calc(-${active} * (var(--card-width) + 18px)))` }}>
+        {items.map((item, i) => <article className="visual-card" key={item.title}><div className="visual-card-image"><img src={item.image} alt={item.title} loading="lazy"/><span>{item.category}</span><b>{String(i+1).padStart(2,'0')}</b></div><div className="visual-card-copy"><h3>{item.title}</h3><p>{item.description}</p><small>{item.detail}</small></div></article>)}
+      </div></div>
+      <div className="visual-carousel-dots">{items.map((item,i)=><button type="button" key={item.title} className={active===i?'active':''} aria-label={`Show ${item.title}`} onClick={()=>setActive(i)}/>)}</div>
+    </section>
   );
+}
+const intelligenceVisuals: VisualCardData[] = [
+ {category:'AI / ROUTE CONTEXT',title:'Journey intelligence',description:'Explore how route profile, terrain, traffic and driving patterns may inform energy-aware recommendations.',detail:'CONTEXTUAL ANALYSIS',image:'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=88'},
+ {category:'SOLAR / FORECASTING',title:'Solar forecasting',description:'Compare sunlight conditions with measured photovoltaic output across changing weather and parking conditions.',detail:'WEATHER + MEASUREMENTS',image:'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=88'},
+ {category:'ENERGY / MONITORING',title:'Energy monitoring',description:'Study energy inputs, outputs, storage and conversion losses with clear measurement boundaries.',detail:'MEASURED SYSTEM SIGNALS',image:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88'},
+ {category:'BATTERY / SAFETY',title:'Battery-aware planning',description:'Keep battery condition, electrical compatibility and validated operating limits central to future decision support.',detail:'SAFETY-LED LOGIC',image:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=88'}
+];
+const sustainabilityVisuals: VisualCardData[] = [
+ {category:'ENERGY',title:'Understand energy flows',description:'Measure recovered energy and conversion losses before drawing conclusions about efficiency.',detail:'MEASURE BEFORE CLAIMING',image:'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=88'},
+ {category:'MATERIALS',title:'Think across the lifecycle',description:'Consider materials, manufacturing, durability, repairability and end-of-life handling.',detail:'LIFECYCLE EVALUATION',image:'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=88'},
+ {category:'VALIDATION',title:'Evaluate with evidence',description:'Compare performance against a defined baseline using repeatable, transparent tests.',detail:'EVIDENCE-LED DEVELOPMENT',image:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=88'},
+ {category:'INTEGRATION',title:'Design for responsibility',description:'Prioritise electrical safety, compatibility, maintainability and real-world constraints.',detail:'SAFETY + COMPATIBILITY',image:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=88'}
+];
+const partnerVisuals: VisualCardData[] = [
+ {category:'VEHICLE SYSTEMS',title:'EV manufacturers',description:'Explore integration feasibility, vehicle interfaces and application requirements with automotive teams.',detail:'ENGINEERING COLLABORATION',image:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=88'},
+ {category:'POWER ELECTRONICS',title:'Battery & power specialists',description:'Discuss conversion, storage compatibility, monitoring, electrical protection and safe system boundaries.',detail:'POWER SYSTEMS',image:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88'},
+ {category:'RESEARCH',title:'Universities & laboratories',description:'Collaborate on modelling, instrumentation, controlled experiments and independent validation.',detail:'TESTING + VALIDATION',image:'https://images.unsplash.com/photo-1581093458791-9d42e3c7d1b4?auto=format&fit=crop&w=1200&q=88'},
+ {category:'STRATEGIC SUPPORT',title:'Incubators & investors',description:'Connect around technology development planning, mentorship and commercial feasibility.',detail:'LONG-TERM PARTNERSHIPS',image:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=88'}
+];
+
+function Home() {
+  const energyVisuals: VisualCardData[] = energySources.map((item) => ({category:item.tag,title:item.name,description:item.description,detail:'RESEARCH & DEVELOPMENT CONCEPT',image:item.image}));
+  return <>
+    <section className="cinematic-hero">
+      <div className="cinematic-hero-shade" />
+      <div className="cinematic-hero-copy"><Eyebrow>INTELLIGENT ENERGY FOR ELECTRIC MOBILITY</Eyebrow>
+        <h1>Recover energy.<br/><span>Rethink mobility.</span></h1>
+        <p>Exploring a connected energy ecosystem that brings regenerative braking, solar integration, vibration harvesting and intelligent monitoring into one developing electric mobility concept.</p>
+        <div className="cinematic-hero-actions"><Button onClick={()=>navigate('technology')}>Explore our technology <ArrowRight size={16}/></Button><button type="button" className="cinematic-secondary" onClick={()=>navigate('about')}>Discover REGENIQ-EV <ArrowRight size={16}/></button></div>
+        <div className="cinematic-hero-footnote"><span/> RESEARCH-LED CONCEPT · ENGINEERING IN PROGRESS</div>
+      </div>
+      <div className="cinematic-hero-caption"><strong>REGENIQ-EV</strong><small>RECOVER · RECHARGE · REINVENT</small></div>
+    </section>
+    <div className="rq-home-note"><span/> Developing technology concept — performance and integration remain subject to engineering validation.</div>
+    <section className="intro-strip"><span className="mini-label">OUR FOCUS</span><h2>Multiple energy pathways.<br/><span>One intelligent vision.</span></h2><p>Connecting energy recovery, measurement and AI-assisted insight in one developing mobility concept.</p></section>
+    <VisualCarousel eyebrow="THE ENERGY ECOSYSTEM" title="Three pathways. One connected vision." description="Explore the technologies being investigated across the REGENIQ-EV concept." items={energyVisuals}/>
+    <section className="section intelligence-band"><div className="intelligence-copy"><Eyebrow>THE INTELLIGENCE LAYER</Eyebrow><h2>From energy signals<br/>to informed decisions.</h2><p>Explore how measured energy, journey context, weather and battery limits could inform useful insights — while safety controls remain in charge.</p><Button onClick={()=>navigate('intelligence')}>Explore AI intelligence <ArrowRight size={17}/></Button></div><Architecture/></section>
+    <section className="section roadmap-preview"><Heading eyebrow="THE PATH FORWARD" title={<>Built on evidence.<br/>Advanced through validation.</>} description="A responsible roadmap moves from concept to measurement, safety evaluation and feasibility."/><div className="roadmap-preview-grid">{milestones.slice(0,4).map(item=><article className="roadmap-card" key={item[0]}><span className="roadmap-number">{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div><Button secondary onClick={()=>navigate('research')}>View development roadmap <ArrowRight size={16}/></Button></section>
+    <CallToAction/>
+  </>;
 }
 
 function Architecture() {
@@ -556,6 +426,7 @@ function PageLayout({
   );
 }
 
+
 function Technology() {
   return (
     <PageLayout
@@ -569,23 +440,7 @@ function Technology() {
       }
       intro="We are exploring regenerative braking, solar generation and low-power vibration harvesting as complementary energy pathways."
     >
-      <div className="technology-grid">
-        {energySources.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <article className="tech-card" key={item.number}>
-              <div className="card-top">
-                <span>{item.number} / 03</span>
-                <Icon size={25} />
-              </div>
-              <span className="card-tag">{item.tag}</span>
-              <h3>{item.name}</h3>
-              <p>{item.description}</p>
-            </article>
-          );
-        })}
-      </div>
+      <VisualCarousel eyebrow="ENERGY PATHWAYS" title="Explore the technologies" description="A closer look at the three complementary energy pathways under study." items={energySources.map((item) => ({category:item.tag,title:item.name,description:item.description,detail:"RESEARCH & DEVELOPMENT CONCEPT",image:item.image}))} />
 
       <div className="notice">
         <ShieldCheck size={24} />
@@ -609,29 +464,6 @@ function Technology() {
 }
 
 function Intelligence() {
-  const features = [
-    {
-      icon: BrainCircuit,
-      title: "Journey context",
-      text: "Explore how route, terrain, traffic and driving patterns could inform recommendations.",
-    },
-    {
-      icon: Sun,
-      title: "Solar forecasting",
-      text: "Compare weather estimates with measured photovoltaic output under different conditions.",
-    },
-    {
-      icon: Gauge,
-      title: "Energy monitoring",
-      text: "Study energy inputs, outputs and conversion losses using clearly defined measurements.",
-    },
-    {
-      icon: BatteryCharging,
-      title: "Battery-aware planning",
-      text: "Respect battery condition, electrical compatibility and validated operating limits.",
-    },
-  ];
-
   return (
     <PageLayout
       eyebrow="AI & ENERGY INTELLIGENCE"
@@ -644,20 +476,7 @@ function Intelligence() {
       }
       intro="Our AI vision is to transform measured signals and journey context into useful energy insights. Predictions are estimates, not guaranteed savings or range improvements."
     >
-      <div className="feature-grid">
-        {features.map((feature, index) => {
-          const Icon = feature.icon;
-
-          return (
-            <article className="feature-card" key={feature.title}>
-              <span className="feature-index">0{index + 1}</span>
-              <Icon size={26} />
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-            </article>
-          );
-        })}
-      </div>
+      <VisualCarousel eyebrow="INTELLIGENCE CAPABILITIES" title="Signals into useful insight" description="Explore the context and measurements that could support future energy-aware decision tools." items={intelligenceVisuals} />
 
       <div className="notice">
         <Cpu size={25} />
@@ -686,6 +505,12 @@ function Research() {
       }
       intro="Our proposed roadmap focuses on feasibility, measurable results, safe integration and validation."
     >
+      <VisualCarousel eyebrow="ENGINEERING IN MOTION" title="From concept to controlled validation" description="A visual guide to the proposed research journey, from architecture and prototyping to safe evaluation." items={[
+        {category:"SYSTEM DESIGN",title:"Architecture & modelling",description:"Define energy paths, interfaces, sensing boundaries and measurable system requirements.",detail:"FOUNDATION STAGE",image:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=88"},
+        {category:"PROTOTYPING",title:"Build testable subsystems",description:"Develop individual modules and instrumentation before considering vehicle integration.",detail:"CONTROLLED DEVELOPMENT",image:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=88"},
+        {category:"MEASUREMENT",title:"Bench testing & analysis",description:"Record input, output, conversion losses and operating conditions with repeatable methods.",detail:"DATA BEFORE CLAIMS",image:"https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=88"},
+        {category:"SAFETY",title:"Compatibility evaluation",description:"Review electrical protection, battery limits and integration constraints before any pilot.",detail:"SAFETY-LED REVIEW",image:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=88"}
+      ]} />
       <div className="notice">
         <FlaskConical size={24} />
         <p>
@@ -735,6 +560,11 @@ function About() {
       }
       intro="REGENIQ-EV is a developing electric mobility technology initiative exploring intelligent energy recovery, monitoring and driver-focused insights."
     >
+      <VisualCarousel eyebrow="THE REGENIQ APPROACH" title="Engineering, intelligence and responsibility" description="A connected initiative bringing together energy systems, software insight and practical validation." items={[
+        {category:"ENERGY SYSTEMS",title:"Understand every pathway",description:"Study generation, recovery, storage and conversion as measurable parts of one system.",detail:"CONNECTED ENGINEERING",image:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=88"},
+        {category:"DIGITAL INTELLIGENCE",title:"Turn signals into insight",description:"Use data and context to make complex energy behaviour easier to understand.",detail:"SOFTWARE + MEASUREMENT",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88"},
+        {category:"VALIDATION",title:"Build with evidence",description:"Prioritise safe experiments, transparent methods and realistic feasibility reviews.",detail:"RESEARCH-LED PROGRESS",image:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=88"}
+      ]} />
       <div className="mission-grid">
         <article className="mission-card">
           <Eyebrow>OUR MISSION</Eyebrow>
@@ -790,29 +620,6 @@ function About() {
 }
 
 function Sustainability() {
-  const items = [
-    {
-      icon: Zap,
-      title: "Energy awareness",
-      text: "Measure energy flows and conversion losses to identify potential improvements.",
-    },
-    {
-      icon: Leaf,
-      title: "Lifecycle thinking",
-      text: "Consider materials, manufacturing, durability, repairability and end-of-life handling.",
-    },
-    {
-      icon: Gauge,
-      title: "Evidence-led evaluation",
-      text: "Compare performance against a defined baseline using repeatable tests.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Responsible integration",
-      text: "Prioritise electrical safety, compatibility and maintainability.",
-    },
-  ];
-
   return (
     <PageLayout
       eyebrow="SUSTAINABILITY"
@@ -825,19 +632,7 @@ function Sustainability() {
       }
       intro="Sustainable mobility requires measurement, thoughtful design, responsible materials and clear system boundaries."
     >
-      <div className="feature-grid">
-        {items.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <article className="feature-card" key={item.title}>
-              <Icon size={26} />
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          );
-        })}
-      </div>
+      <VisualCarousel eyebrow="RESPONSIBLE DEVELOPMENT" title="Sustainability needs evidence" description="Environmental value depends on measured outcomes across the full system lifecycle." items={sustainabilityVisuals} />
 
       <div className="notice">
         <Leaf size={24} />
@@ -854,29 +649,6 @@ function Sustainability() {
 }
 
 function Partners() {
-  const items = [
-    {
-      icon: CarFront,
-      title: "EV manufacturers",
-      text: "Vehicle integration feasibility, interfaces and application requirements.",
-    },
-    {
-      icon: BatteryCharging,
-      title: "Battery & power electronics",
-      text: "Energy conversion, storage compatibility, monitoring and protection.",
-    },
-    {
-      icon: BrainCircuit,
-      title: "Research institutions",
-      text: "Modelling, instrumentation, experiments and independent validation.",
-    },
-    {
-      icon: Handshake,
-      title: "Investors & incubators",
-      text: "Technology development planning, mentorship and strategic collaboration.",
-    },
-  ];
-
   return (
     <PageLayout
       eyebrow="PARTNERSHIPS & INVESTMENT"
@@ -889,19 +661,7 @@ function Partners() {
       }
       intro="We welcome conversations with organisations that can help evaluate, develop, test and advance intelligent energy solutions."
     >
-      <div className="feature-grid">
-        {items.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <article className="feature-card" key={item.title}>
-              <Icon size={26} />
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          );
-        })}
-      </div>
+      <VisualCarousel eyebrow="COLLABORATION AREAS" title="The right expertise moves ideas forward" description="We welcome practical conversations with organisations that can help evaluate and develop this concept." items={partnerVisuals} />
 
       <section className="embedded-cta">
         <Eyebrow>OPEN TO DISCUSSION</Eyebrow>
@@ -1179,7 +939,6 @@ export default function App() {
   return (
     <div className="site-shell">
       <Navbar page={page} />
-      {page === "home" && <PrototypeVisual />}
       <main key={page}>{content[page]}</main>
       <Footer />
     </div>

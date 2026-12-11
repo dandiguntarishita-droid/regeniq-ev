@@ -1,17 +1,32 @@
-css.founder-section {
+
+/* =========================================
+   REGENIQ-EV — FOUNDER SECTION
+   Premium Navy • Electric Cyan
+========================================= */
+
+.founder-section {
+  position: relative;
   min-height: 80vh;
   padding: 100px 6%;
-  color: #f3f7f4;
+  overflow: hidden;
+  color: #f3f7ff;
   background:
     radial-gradient(
       ellipse at 15% 15%,
-      rgba(28, 180, 111, 0.12),
-      transparent 45%
+      rgba(27, 151, 221, 0.14),
+      transparent 48%
     ),
-    #080d0b;
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(0, 218, 255, 0.08),
+      transparent 42%
+    ),
+    #07111f;
 }
 
 .founder-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
@@ -24,7 +39,7 @@ css.founder-section {
 
 .founder-eyebrow,
 .founder-role {
-  color: #4de2a0;
+  color: #36d9ff;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -33,23 +48,33 @@ css.founder-section {
 .founder-heading h2 {
   margin: 18px 0;
   font-size: clamp(32px, 5vw, 52px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
 }
 
 .founder-heading h2 span {
-  color: #4de2a0;
+  color: #36d9ff;
+  text-shadow: 0 0 24px rgba(54, 217, 255, 0.2);
 }
 
 .founder-heading > p {
-  color: #a7b5ad;
+  color: #a8b8ca;
   line-height: 1.8;
 }
 
 .founder-card {
+  position: relative;
   padding: clamp(24px, 5vw, 50px);
-  border: 1px solid rgba(77, 226, 160, 0.22);
-  border-radius: 20px;
-  background: rgba(17, 26, 21, 0.9);
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(54, 217, 255, 0.2);
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 35, 57, 0.96),
+    rgba(8, 22, 39, 0.98)
+  );
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .founder-identity {
@@ -64,22 +89,30 @@ css.founder-section {
   width: 115px;
   height: 115px;
   place-items: center;
-  border: 1px solid rgba(77, 226, 160, 0.55);
+  border: 1px solid rgba(54, 217, 255, 0.55);
   border-radius: 24px;
-  color: #4de2a0;
-  background: rgba(77, 226, 160, 0.08);
+  color: #36d9ff;
+  background: linear-gradient(
+    145deg,
+    rgba(54, 217, 255, 0.14),
+    rgba(20, 91, 143, 0.12)
+  );
+  box-shadow:
+    0 0 35px rgba(54, 217, 255, 0.09),
+    inset 0 0 25px rgba(54, 217, 255, 0.05);
   font-size: 42px;
   font-weight: 800;
 }
 
 .founder-name h3 {
   margin: 10px 0;
+  color: #f4f8ff;
   font-size: clamp(23px, 4vw, 34px);
 }
 
 .founder-name p {
   margin: 7px 0;
-  color: #a7b5ad;
+  color: #a8b8ca;
   line-height: 1.6;
 }
 
@@ -87,26 +120,33 @@ css.founder-section {
   display: inline-block;
   margin-top: 12px;
   padding: 8px 12px;
-  border: 1px solid rgba(77, 226, 160, 0.3);
+  border: 1px solid rgba(54, 217, 255, 0.3);
   border-radius: 20px;
-  color: #4de2a0;
+  color: #54dfff;
+  background: rgba(54, 217, 255, 0.06);
   font-size: 12px;
 }
 
 .founder-divider {
   height: 1px;
   margin: 35px 0;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(54, 217, 255, 0.35),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
 }
 
 .founder-bio h4 {
   margin: 28px 0 12px;
-  color: #4de2a0;
+  color: #36d9ff;
   font-size: 19px;
 }
 
 .founder-bio > p {
-  color: #bdc8c1;
+  color: #bdcada;
   font-size: 15px;
   line-height: 1.9;
 }
@@ -120,27 +160,42 @@ css.founder-section {
 
 .founder-focus > div {
   padding: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(110, 175, 218, 0.15);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(27, 57, 83, 0.65),
+    rgba(10, 28, 47, 0.75)
+  );
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.founder-focus > div:hover {
+  transform: translateY(-5px);
+  border-color: rgba(54, 217, 255, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .founder-focus-number {
   display: block;
   margin-bottom: 15px;
-  color: #4de2a0;
+  color: #36d9ff;
   font-size: 24px;
   font-weight: 700;
 }
 
 .founder-focus strong {
   display: block;
+  color: #f1f7ff;
   line-height: 1.5;
 }
 
 .founder-focus p {
   margin-bottom: 0;
-  color: #a7b5ad;
+  color: #a8b8ca;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -152,13 +207,14 @@ css.founder-section {
 }
 
 .founder-signoff span {
-  color: #4de2a0;
+  color: #36d9ff;
   font-weight: 800;
   letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(54, 217, 255, 0.2);
 }
 
 .founder-signoff p {
-  color: #a7b5ad;
+  color: #a8b8ca;
 }
 
 @media (max-width: 680px) {

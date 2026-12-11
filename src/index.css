@@ -10,12 +10,12 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --bg: #080b0d;
-  --panel: #101518;
-  --cyan: #69f0d0;
-  --white: #f2f5f5;
-  --muted: #a0adaf;
-  --line: rgba(213, 240, 237, 0.12);
+  --bg: #050b14;
+  --panel: #0c1725;
+  --cyan: #48bdff;
+  --white: #f3f8ff;
+  --muted: #9aafc2;
+  --line: rgba(112, 183, 229, 0.16);
   --mono: 'DM Mono', monospace;
 }
 
@@ -112,3 +112,6 @@ a {
     height: 52px;
   }
 }
+
+/* Unified REGENIQ-EV premium ocean-blue design system */
+:root{color-scheme:dark;background:#050b14} body{background:radial-gradient(ellipse at 80% 0%,rgba(0,112,190,.10),transparent 38%),#050b14;color:#f3f8ff} ::selection{background:#168ed0;color:#fff} button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline-color:#48bdff} .site-shell{background:#050b14} .section,.page-content{background-color:transparent} .page-hero,.roadmap-preview,.intelligence-band{background-color:#081321} .mission-card,.feature-card,.architecture,.contact-form,.roadmap-card{background:linear-gradient(145deg,rgba(15,37,58,.94),rgba(6,15,27,.98));border-color:rgba(96,177,226,.19);box-shadow:0 18px 45px rgba(0,0,0,.18)} .notice,.embedded-cta,.safety-banner{border-color:rgba(72,189,255,.25);background:linear-gradient(110deg,rgba(14,68,103,.18),rgba(5,16,29,.45))} .navbar{background:rgba(3,10,20,.94);border-color:rgba(72,189,255,.2)} .brand-logo-image{object-fit:cover;border-radius:50%;padding:2px;background:#061321;border:1px solid rgba(82,199,255,.82);box-shadow:0 0 12px rgba(0,166,255,.65),0 0 34px rgba(0,119,255,.32)} .button-primary{background:linear-gradient(110deg,#168bd0,#55caff);color:#03101d;box-shadow:0 8px 28px rgba(0,143,220,.22)} .button-primary:hover{background:linear-gradient(110deg,#43baff,#a1e8ff)} .button-secondary:hover,.cinematic-secondary:hover{border-color:#48bdff} .eyebrow,.mini-label,.text-link,.contact-detail{color:#55c7ff} .eyebrow-dot,.status-dot{background:#48bdff;box-shadow:0 0 12px #48bdff99} .footer{background:#030811;border-top:1px solid rgba(72,189,255,.14)} .footer-nav button:hover,.footer-nav a:hover{color:#55c7ff} .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:#48bdff;box-shadow:0 0 0 3px rgba(72,189,255,.08)} .roadmap-number{border-color:rgba(72,189,255,.45);color:#55c7ff}
